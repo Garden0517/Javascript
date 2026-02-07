@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>화살표 랜덤 게임 진행</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        .story {
+            display: flex;
+            background-color: rgba(0, 0, 0, 0.3);
+            width: 1920px;
+            height: 200px;
+            position: fixed;
+            bottom: 0;
+            padding: 30px;
+        }
+        .game {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100vw;
+            min-height: 100vh;
+        }
+        .game3, .success, .fail {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background-color: black;
+            color: #ffffff;
+            width: 700px;
+            height: 500px;
+            font-size: 32px;
+            text-align: center;
+            padding-bottom: 50px;
+            flex-direction: column;
+        }
+        .arrow-sequence {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .arrow-box {
+            width: 60px;
+            height: 60px;
+            font-size: 28px;
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        p {
+            font-size: 24px;
+            font-family: pretendard;
+        }
+        .active {
+            display: flex;
+        }
+        .hide {
+            display: none;
+        }
+    </style>
+</head>
+<body> 
+    <section>
+        <div class="game">
+            <div class="game3">
+                <p>순서대로 입력하세요</p>
+                <div class="arrow-sequence"></div>
+            </div>
+            <div class="success">
+                <p>성공!</p>
+            </div>   
+            <div class="fail">
+                <p>실패 ㅠㅠ</p>
+            </div> 
+        </div>
+        <div class="story">
+            <p class="message">세번째 게임</p>
+        </div>
+    </section>
+
+    <script>
+        const story = document.querySelector('.story');
+        const game3 = document.querySelector('.game3');
+        const success = document.querySelector('.success');
+        const fail = document.querySelector('.fail');
+        const message = document.querySelector('.message');
+        const arrowContainer = document.querySelector('.arrow-sequence');
+
+        const directions = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+        const directionSymbols = {
+            ArrowLeft: '←',
+            ArrowRight: '→',
+            ArrowUp: '↑',
+            ArrowDown: '↓'
+        };
+
+        let sequence = [];
+        let inputIndex = 0;
+        let acceptingInput = false;
+        let gamePlayed = false;
+
+        function random(n) {
+            const result = [];
+            for (let i = 0; i < n; i++) {
+                const random = directions[Math.floor(Math.random() * directions.length)];
+                result.push(random);
+            }
+            return result;
+        }
+
+        function showSequence() {
+            arrowContainer.innerHTML = '';
+            sequence.forEach(dir => {
+                const box = document.createElement('div');
+                box.className = 'arrow-box';
+                box.textContent = directionSymbols[dir];
+                arrowContainer.appendChild(box);
+            });
+        }
+
+        const messages = [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+        ];
+
+        let messageIndex = 0;
+
+        story.addEventListener('click', () => {
+            if (messageIndex < messages.length - 1) {
+                messageIndex++;
+                message.textContent = messages[messageIndex];
+            } else if (messageIndex === messages.length - 1) {
+                gamePlayed = true;
+                sequence = random(5);
+                inputIndex = 0;
+                acceptingInput = false;
+
+                game3.classList.add('active');
+                success.classList.remove('active');
+                fail.classList.remove('active');
+                message.classList.add('hide');
+            }
+
+            showSequence();
+
+            setTimeout(() => {
+                acceptingInput = true;
+                console.log("입력 시작!");
+            }, 0);
+
+            timer = setTimeout(() => {
+                if (inputIndex < sequence.length) {
+                    clearTimeout(timer);
+                    game3.classList.remove('active');
+                    fail.classList.add('active');
+                    console.log("실패!");
+                    acceptingInput = false;
+                }
+            }, 5000);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!acceptingInput) return;
+            const expected = sequence[inputIndex];
+            if (e.code === expected) {
+                console.log(`${e.code} 입력 성공 (${inputIndex + 1}/${sequence.length})`);
+                inputIndex++;
+                if (inputIndex === sequence.length) {
+                    game3.classList.remove('active');
+                    success.classList.add('active');
+                    acceptingInput = false;
+                }
+            } else {
+                console.log(`${e.code} → 실패! 기대값: ${expected}`);
+                game3.classList.remove('active');
+                fail.classList.add('active');
+                acceptingInput = false;
+            }
+        });
+
+        success.addEventListener('click', () => {
+            success.classList.remove('active');
+        });
+
+        fail.addEventListener('click', () => {
+            fail.classList.remove('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>화살표게임 진행</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        .story {
+            display: flex;
+            background-color: rgba(0, 0, 0, 0.3);
+            width: 1920px;
+            height: 200px;
+            position: fixed;
+            bottom: 0;    
+            padding: 30px;
+        }
+        .game {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100vw;
+            min-height: 100vh;
+        }
+        .game2, .success, .fail {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background-color: black;
+            color: #ffffff;
+            width: 700px;
+            height: 500px;
+            font-size: 32px;
+            text-align: center;
+            padding-bottom: 50px;
+        }
+        p {
+            font-size: 24px;
+            font-family: pretendard;
+        }
+        .active {
+            display: flex;
+        }
+        .hide {
+            display: none;
+        }
+    </style>
+</head>
+<body> 
+    <section>
+        <div class="game">
+            <div class="game2">
+                화살표 번갈아 클릭 게임
+            </div>
+            <div class="success">
+                <p>성공!</p>
+            </div>   
+            <div class="fail">
+                <p>실패 ㅠㅠ</p>
+            </div> 
+        </div>
+        <div class="story">
+            <p class="message">두번째 게임</p>
+        </div>
+    </section>
+
+   <script>
+        const story = document.querySelector('.story');
+        const game2 = document.querySelector('.game2');
+        const success = document.querySelector('.success');
+        const fail = document.querySelector('.fail');
+        const message = document.querySelector('.message');
+
+        let arrowcount = 50;
+        let expectedKey = 'ArrowLeft';
+        let timer = null;
+        let gameStarted = false;
+        let gamePlayed = false;
+
+        const messages = [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+        ];
+
+        let messageIndex = 0;
+
+        story.addEventListener('click', () => {
+            // 메시지 업데이트 먼저 처리
+            if (messageIndex < messages.length - 1) {
+                messageIndex++;
+                message.textContent = messages[messageIndex];
+            } else if (messageIndex === messages.length - 1) {
+                arrowcount = 50;
+                expectedKey = 'ArrowLeft';
+                gameStarted = true;
+                gamePlayed = true;
+
+                game2.classList.add('active');
+                message.classList.add('hide');
+            }
+            
+
+
+            timer = setTimeout(() => {
+                if (arrowcount > 0) {
+                    clearTimeout(timer);
+                    game2.classList.remove('active');
+                    fail.classList.add('active');
+                    message.classList.add('hide');
+                    gameStarted = false;
+                    console.log("실패!");
+                }
+            }, 5000);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!gameStarted) return;
+
+            if (game2.classList.contains('active')) {
+                if (e.code === expectedKey) {
+                    arrowcount--;
+                    console.log(`${expectedKey} 입력 성공 - 남은 횟수: ${arrowcount}`);
+
+                    expectedKey = expectedKey === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';
+
+                    if (arrowcount <= 0) {
+                        clearTimeout(timer);
+                        game2.classList.remove('active');
+                        success.classList.add('active');
+                        message.classList.add('hide');
+                        gameStarted = false;
+                        console.log("성공!");
+                    }
+                } else {
+                    console.log(`잘못된 키 입력: ${e.code} (기대값: ${expectedKey})`);
+                }
+            }
+        });
+
+        success.addEventListener('click', () => {
+            success.classList.remove('active');
+        });
+
+        fail.addEventListener('click', () => {
+            fail.classList.remove('active');
+        });
+    </script>
+</body>
+</html>

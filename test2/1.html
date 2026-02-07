@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스페이스바게임 진행</title>
+    <style>
+        * {
+            margin: 0;
+            padding:0;
+        }
+        .story {
+            display: flex;
+            background-color: rgba(0, 0, 0, 0.3);
+            width: 1920px;;
+            height: 200px;
+            position: fixed;
+            bottom: 0;    
+            padding: 30px;
+
+        }
+        .game {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100vw;
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;  
+        }
+        .game1, .success, .fail {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background-color: black;
+            color:#ffffff;
+            width: 700px;
+            height: 500px;
+            font-size:32px;
+            text-align: center;
+            padding-bottom: 50px;
+        }
+        p {
+            font-size: 24px;
+            font-family: pretendard;
+        }
+        .active {
+            display: flex;
+        }
+    </style>
+</head>
+<body> 
+    <section class="chapter1">
+        <div class="game">
+            <div class="game1">
+                스페이스바 연타
+            </div>
+            <div class="success">
+                <p>성공!</p>
+            </div>   
+            <div class="fail">
+                <p>실패 ㅠㅠ</p>
+            </div> 
+        </div>
+        <div class="story">
+            <p class="message">첫번째 게임</p>
+        </div>
+    </section>
+
+   <script>
+        // 배경사진 삽입
+        const chapter1 = document.querySelector(".chapter1");
+            chapter1.style.backgroundImage = "url('https://i.pinimg.com/736x/b8/4a/5c/b84a5c6c44793f4310320393c9330a4a.jpg')";
+            chapter1.style.backgroundSize = "cover";         // 이미지 꽉 채우기
+            chapter1.style.backgroundRepeat = "no-repeat";   // 반복 방지
+            chapter1.style.backgroundPosition = "center";    // 가운데 정렬
+
+        const gamestory = document.querySelector('.story');
+        const game1 = document.querySelector('.game1');
+        const success = document.querySelector('.success');
+        const fail = document.querySelector('.fail');
+
+        const message = document.querySelector('.message')
+
+        let jumpcount = 50
+        let timer = null
+        let gameStarted = false
+        let gamePlayed = false
+        
+        const messages = [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+        ];
+        
+        let messageIndex = 0;
+
+        // 스페이스 연타 게임
+        gamestory.addEventListener('click', () => {
+            // 메시지 업데이트 먼저 처리
+            if (messageIndex < messages.length - 1) {
+                messageIndex++;
+                message.textContent = messages[messageIndex];
+            } else if (messageIndex === messages.length - 1) {
+                jumpcount = 50;
+                gameStarted = true;
+                gamePlayed = true;
+                game1.classList.add('active');
+
+            }
+
+            // 1. 5초 타이머 시작 (5000ms)
+            timer = setTimeout(() => {
+                if (jumpcount > 0) {
+                    // 실패 처리
+                    clearTimeout(timer);
+                    game1.classList.remove('active');
+                    fail.classList.add('active')
+                    console.log("실패!");
+                    gameStarted = false;
+                    message.classList.add('hide')
+                }
+            }, 5000);
+        });
+
+        // 2. 스페이스바로 점프 감소
+        document.addEventListener('keydown', (e) => {
+            if (!gameStarted) return;
+            if (game1.classList.contains('active') && e.code === 'Space') {
+                jumpcount--;
+                console.log('스페이스바 눌림 → 남은 점프: ' + jumpcount);
+
+                if (jumpcount <= 0) {
+                    // 성공 처리
+                    clearTimeout(timer); // 실패 타이머 제거
+                    game1.classList.remove('active');
+                    success.classList.add('active');
+                    message.classList.add('hide')
+                    gameStarted = false;
+                    console.log("성공!");
+
+                }
+            }
+
+        });
+
+        // 성공 메시지 클릭 시 닫기
+        success.addEventListener('click', () => {
+            success.classList.remove('active');
+        });
+
+        // 실패 메시지 클릭 시 닫기
+        fail.addEventListener('click', () => {
+            fail.classList.remove('active');
+        });
+
+    </script>
+
+</body>
+
+</html>

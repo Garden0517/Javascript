@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>엔딩 화면</title>
+    <style>
+        * {
+            margin: 0;
+            padding:0;
+        }
+        body {
+            background:rgb(207, 207, 207);
+            height: 100vh;
+            overflow: hidden;
+        }
+        .Enddibg {
+            display: flex;
+            height: 700px;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .Text {
+            text-align: center;
+            transform: translateY(800%);
+            animation: slideUp 20s 0s ease-in forwards;
+            
+        }
+        .credit {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+            /* 각 줄마다 약간씩 delay */
+        .credit:nth-child(1) { animation-delay: 1.5s; }
+        .credit:nth-child(2) { animation-delay: 2.5s; }
+
+         /* 키프레임 정의 */
+        @keyframes slideUp {
+            from {
+                transform: translateY(610px);
+
+            }
+            to {
+                transform: translateY(-600px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <div class="Text">
+            <p>dlfjlasdjflajsdljflasjdlfjlasdjf
+                <br>
+                a;kfsa;kdfa;lfka;fks
+                <br>
+                dkfjaljflajdlfjaljsdfjlas
+                <br>
+                ajfljfldjfljfsjfdjfkfjsjfsjfjdfsjfjfjld
+                <br>
+                sajlfkjlsjflkjsldfjsdjfkj
+            </p>
+
+            <p>dlfjlasdjflajsdljflasjdlfjlasdjf
+                <br>
+                a;kfsa;kdfa;lfka;fks
+                <br>
+                dkfjaljflajdlfjaljsdfjlas
+                <br>
+                ajfljfldjfljfsjfdjfkfjsjfsjfjdfsjfjfjld
+                <br>
+                sajlfkjlsjflkjsldfjsdjfkj
+            </p>
+        </div>
+    </section>
+
+    <script>
+
+    </script>
+</body>
+</html>
